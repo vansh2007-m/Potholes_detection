@@ -1,11 +1,16 @@
 from ultralytics import YOLO
+import argparse
 
-model = YOLO("runs/detect/pothole_detector-2/weights/best.pt")
+parser = argparse.ArgumentParser(description="Pothole Detection")
+parser.add_argument("--source", required=True, help="Path to input image")
+args = parser.parse_args()
+
+model = YOLO("best.pt")
 
 results = model.predict(
-    source="D:\Screenshot 2026-09-10 150537.png",
-    conf=0.25,
-    save=True
+    source=args.source,
+    save=True,
+    conf=0.25
 )
 
-print("Prediction completed.")
+print("Prediction completed!")
